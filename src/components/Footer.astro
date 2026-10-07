@@ -1,0 +1,48 @@
+---
+import { booths } from '../data/booths';
+import { events } from '../data/events';
+import { site } from '../data/site';
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <img class="foot-logo" src="/logo-light.png" alt="Ayer Photo Booth" width="802" height="247" loading="lazy" />
+        <p style="max-width:34ch;">Photo booth rentals for weddings, quinceañeras, corporate events and every party in between, across Miami-Dade, Broward and Palm Beach.</p>
+        <a class="foot-parent" href={site.parentUrl} target="_blank" rel="noopener">An <b>Xpress Entertainment</b> company ↗</a>
+      </div>
+      <div class="foot-col">
+        <h5>Photo Booths</h5>
+        {booths.map((b) => <a href={`/photo-booths/${b.slug}/`}>{b.name}</a>)}
+      </div>
+      <div class="foot-col">
+        <h5>Events</h5>
+        {events.map((e) => <a href={`/events/${e.slug}/`}>{e.name}</a>)}
+        <a href="/pricing/">Pricing</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>Book your booth</h5>
+        <a href={site.phoneHref}>Call {site.phone}</a>
+        <a href={site.smsHref}>Text {site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href="/get-a-quote/">Get a quote →</a>
+        {site.socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Ayer Photo Booth · Miami, FL</span>
+      <span class="foot-legal">
+        <a href="/refund-policy/">Refund &amp; Cancellation</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<div class="mbar" aria-label="Quick contact">
+  <a href={site.phoneHref}>Call</a>
+  <a href={site.smsHref}>Text</a>
+  <a href="/get-a-quote/" class="go">Get a Quote</a>
+</div>

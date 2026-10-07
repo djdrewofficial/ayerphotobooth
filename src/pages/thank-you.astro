@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { site } from '../data/site';
+---
+<Base title="Thank You | Ayer Photo Booth" description="Thanks for your photo booth quote request. We'll be in touch right away." noindex>
+  <section class="hero bg-paper">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Request received</span>
+        <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Got it. <span class="slab hl">Say cheese!</span></h1>
+        <p class="lead">Thanks for reaching out. We're checking your date now and will get back to you right away with your quote. Need us sooner? Call or text <a class="textlink" href={site.phoneHref}>{site.phone}</a>.</p>
+        <div class="btn-row" style="margin-top:28px;">
+          <a href="/gallery/" class="btn">Browse the Gallery</a>
+          <a href="/photo-booths/" class="btn ghost">Compare Booths</a>
+        </div>
+      </div>
+      <figure class="print" style="transform:rotate(2deg);">
+        <Pic src="/images/booth/moment-05.jpg" alt="Photo booth prints tucked into a clutch as a keepsake" priority />
+        <figcaption>Talk soon ✦</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

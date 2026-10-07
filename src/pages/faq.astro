@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CTA from '../components/CTA.astro';
+import { faqs } from '../data/faqs';
+import { site } from '../data/site';
+---
+<Base
+  title="Photo Booth Rental FAQ | Ayer Photo Booth Miami"
+  description="Answers about renting an Ayer photo booth in Miami: service area, setup time, space needed, attendants, unlimited prints, online galleries and booking."
+>
+  <header class="page-hero bg-paper">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / FAQ</div>
+      <span class="eyebrow">Frequently asked</span>
+      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Questions? <span class="slab hl">Good.</span></h1>
+      <p class="lead">Everything you need to know before you book. Don't see your question? Call or text <a class="textlink" href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </header>
+  <section class="pad-sm bg-paper" style="padding-top:0;">
+    <div class="wrap narrow">
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <CTA />
+</Base>

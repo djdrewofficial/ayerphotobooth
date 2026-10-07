@@ -1,0 +1,35 @@
+---
+import { booths, priceLabel } from '../data/booths';
+import { events } from '../data/events';
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const on = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+---
+<nav class="nav" aria-label="Main">
+  <a href="/" class="brand" aria-label="Ayer Photo Booth home">
+    <img src="/logo.png" alt="Ayer Photo Booth" width="802" height="247" />
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item">
+      <a href="/photo-booths/" class:list={['dd-toggle', { active: on('/photo-booths') }]}>Photo Booths <span class="car" aria-hidden="true">▾</span></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        {booths.map((b) => (
+          <a href={`/photo-booths/${b.slug}/`}>{b.name} <small>{b.startingAt ? `from ${priceLabel(b)}` : ''}</small></a>
+        ))}
+        <a href="/photo-booths/"><strong>See all booths →</strong></a>
+      </div></div>
+    </div>
+    <div class="nav-item">
+      <a href="/events/weddings/" class:list={['dd-toggle', { active: on('/events') }]}>Events <span class="car" aria-hidden="true">▾</span></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        {events.map((e) => <a href={`/events/${e.slug}/`}>{e.name}</a>)}
+      </div></div>
+    </div>
+    <a href="/pricing/" class:list={{ active: on('/pricing') }}>Pricing</a>
+    <a href="/gallery/" class:list={{ active: on('/gallery') }}>Gallery</a>
+    <a href="/faq/" class:list={{ active: on('/faq') }}>FAQ</a>
+    <a href={site.phoneHref} class="nav-phone">{site.phone}</a>
+    <a href="/get-a-quote/" class="btn btn-sm nav-cta">Get a Quote</a>
+  </div>
+  <button class="burger" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>

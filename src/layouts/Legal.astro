@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; heading: string; updated: string }
+const { title, description, heading, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <header class="page-hero bg-paper" style="padding-bottom:30px;">
+    <div class="wrap narrow">
+      <div class="crumbs"><a href="/">Home</a> / {heading}</div>
+      <h1 class="h-xl">{heading}</h1>
+      <p class="muted" style="margin-top:10px; font-family:var(--mono); font-size:0.85rem;">Last updated {updated}</p>
+    </div>
+  </header>
+  <section class="pad-sm bg-paper" style="padding-top:10px;">
+    <div class="wrap narrow prose"><slot /></div>
+  </section>
+</Base>

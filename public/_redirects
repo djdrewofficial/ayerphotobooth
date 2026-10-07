@@ -1,0 +1,31 @@
+# Cloudflare Pages redirects: keep SEO and old links from the WordPress site.
+# Format: <from>  <to>  <status>
+
+/home-page/                    /                         301
+/photo-booth-rentals-in-miami/ /pricing/                 301
+/frequently-asked-question/    /faq/                     301
+/get-quote-17/                 /get-a-quote/             301
+/wedding/                      /events/weddings/         301
+/hello-world/                  /                         301
+
+# Old private client galleries from the WordPress site
+/colombia_trade_expo/          /gallery/                 301
+/melissas-50s/                 /gallery/                 301
+/alexa-y-jorge/                /gallery/                 301
+/reinas-party/                 /gallery/                 301
+/carrolton-winter-fall-2015/   /gallery/                 301
+/la-divina-09-12/              /gallery/                 301
+
+# WordPress plumbing
+/feed/                         /                         301
+/comments/feed/                /                         301
+/wp-admin/*                    /                         301
+/wp-login.php                  /                         301
+/sitemap.xml                   /sitemap-index.xml        301
+/sitemap_index.xml             /sitemap-index.xml        301
+/wp-sitemap.xml                /sitemap-index.xml        301
+
+# Short links
+/quote                         /get-a-quote/             301
+/booths                        /photo-booths/            301
+/weddings                      /events/weddings/         301

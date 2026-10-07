@@ -1,0 +1,29 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Privacy Policy | Ayer Photo Booth" description="How Ayer Photo Booth collects, uses and protects your information." heading="Privacy Policy" updated="October 2026">
+  <p>Ayer Photo Booth is operated by Xpress Entertainment Corp. ("we", "us"). This policy explains what we collect through ayerphotobooth.com and how we use it.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Information you give us</strong> when you request a quote, call, text or email: your name, email, phone number, event details and anything you include in your message.</li>
+    <li><strong>Usage information</strong> such as pages visited, device and browser type, collected through cookies and analytics tools to help us improve the site.</li>
+    <li><strong>Event photos</strong> taken at our booths, which are shared with you and your guests and stored in your private event gallery.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To respond to your inquiry, prepare quotes and deliver the services you book.</li>
+    <li>To send you messages about your inquiry and booking by email, phone or text.</li>
+    <li>To improve our website and services.</li>
+  </ul>
+  <h2>Text messages</h2>
+  <p>If you opt in to text messages, we will text you about your inquiry and booking. Message frequency varies and message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. <strong>We do not sell or share your mobile number or SMS opt-in consent with third parties or affiliates for their marketing purposes.</strong></p>
+  <h2>Sharing</h2>
+  <p>We do not sell your personal information. We share it only with service providers that help us run our business (for example, our CRM, email and text messaging providers, and website hosting), and only as needed to provide our services, or when required by law.</p>
+  <h2>Event photos</h2>
+  <p>Photos taken at your event are delivered to you through a private gallery. We may ask for your permission before using any photo in our marketing. To request removal of a photo, email us.</p>
+  <h2>Your choices</h2>
+  <p>You can ask us to access, correct or delete your information at any time by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Contact</h2>
+  <p>Ayer Photo Booth · Miami, FL · <a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Legal>

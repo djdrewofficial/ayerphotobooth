@@ -1,0 +1,28 @@
+---
+// <picture> that serves the .webp twin of a .jpg when one exists in /public.
+import fs from 'node:fs';
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  sizes?: string;
+  style?: string;
+}
+const { src, alt, class: cls, loading = 'lazy', priority = false, style } = Astro.props;
+const webp = /\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, '.webp') : null;
+const hasWebp = webp && fs.existsSync(`public${webp}`);
+---
+<picture>
+  {hasWebp && <source type="image/webp" srcset={webp} />}
+  <img
+    src={src}
+    alt={alt}
+    class={cls}
+    style={style}
+    loading={priority ? 'eager' : loading}
+    decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</picture>

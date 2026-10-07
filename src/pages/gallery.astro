@@ -1,0 +1,62 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import CTA from '../components/CTA.astro';
+
+// Each set reads every matching .jpg in /public/images/gallery, so adding
+// photos is just dropping files named <prefix>-NN.jpg into that folder.
+const sets = [
+  { id: 'open-air', title: 'Open-Air Booth', prefix: 'lux-photo-booth', alt: 'Guests in the open-air photo booth' },
+  { id: 'glam', title: 'Glam Booth', prefix: 'glam-photo-booth-bw', alt: 'Black-and-white glam booth portrait' },
+  { id: 'strips', title: 'Photo Strips', prefix: 'classic-photo-booth-strip', alt: 'Classic photo booth strip' },
+  { id: 'designs', title: 'Custom Print Designs', prefix: 'custom-photo-booth-design', alt: 'Custom photo booth print design' },
+];
+const files = fs.readdirSync('public/images/gallery').filter((f) => f.endsWith('.jpg')).sort();
+const groups = sets
+  .map((s) => ({
+    ...s,
+    photos: files
+      .filter((f) => f.startsWith(`${s.prefix}-`))
+      .map((f, i) => ({ src: `/images/gallery/${f}`, alt: `${s.alt} ${i + 1}` })),
+  }))
+  .filter((s) => s.photos.length);
+---
+<Base
+  title="Photo Booth Gallery | Real Miami Events | Ayer Photo Booth"
+  description="Real photos from Ayer photo booths at Miami weddings, quinceañeras and parties: open-air booth shots, black-and-white glam portraits, photo strips and custom print designs."
+>
+  <header class="page-hero bg-paper">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Gallery</div>
+      <span class="eyebrow">Gallery</span>
+      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Say <span class="slab hl">cheese.</span></h1>
+      <p class="lead">Real guests, real prints, real parties. Tap any photo to flip through.</p>
+      <div class="chips" style="margin-top:24px;">
+        {groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}
+      </div>
+    </div>
+  </header>
+
+  {groups.map((g, gi) => (
+    <section id={g.id} class={`pad-sm ${gi % 2 ? 'bg-paper' : 'bg-white'}`} style="scroll-margin-top:var(--nav-h);">
+      <div class="wrap">
+        <div class="sec-head reveal" style="margin-bottom:28px;">
+          <span class="eyebrow">{String(gi + 1).padStart(2, '0')}</span>
+          <h2 class="h-lg">{g.title}</h2>
+        </div>
+        <div class="mosaic">
+          {g.photos.map((p) => (
+            <figure class="reveal">
+              <button type="button" data-lightbox={g.id} data-full={p.src} aria-label={`View photo: ${p.alt}`}>
+                <Pic src={p.src} alt={p.alt} />
+              </button>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CTA title="Your party, next." />
+</Base>

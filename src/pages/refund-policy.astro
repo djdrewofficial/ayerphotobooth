@@ -1,0 +1,11 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Refund & Cancellation Policy | Ayer Photo Booth" description="Ayer Photo Booth refund and cancellation policy for photo booth rentals." heading="Refund & Cancellation Policy" updated="October 2026">
+  <p>All cancellations must be received in writing at least <strong>7 days before the event date</strong>. Send cancellations by email to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p>No refunds will be made for cancellation requests received within 7 days of the event date. No exceptions.</p>
+  <p>Refunds are issued to the same form of payment originally used. Please allow up to two weeks for processing.</p>
+  <p>Your rental agreement may include additional terms. If anything in your signed agreement differs from this page, the agreement applies.</p>
+  <p>Questions? Call or text <a href={site.phoneHref}>{site.phone}</a>.</p>
+</Legal>

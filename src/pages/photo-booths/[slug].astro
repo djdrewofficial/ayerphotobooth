@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import BoothVisual from '../../components/BoothVisual.astro';
+import CTA from '../../components/CTA.astro';
+import Faq from '../../components/Faq.astro';
+import { booths, included, priceLabel, type Booth } from '../../data/booths';
+
+export function getStaticPaths() {
+  return booths.map((b) => ({ params: { slug: b.slug }, props: { booth: b } }));
+}
+const { booth } = Astro.props as { booth: Booth };
+const others = booths.filter((b) => b.slug !== booth.slug).slice(0, 3);
+---
+<Base title={booth.seoTitle} description={booth.seoDescription} image={booth.image ?? undefined}>
+  <header class="hero bg-paper">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="crumbs" style="font-family:var(--mono); font-size:0.8rem; color:var(--muted); margin-bottom:16px;"><a href="/">Home</a> / <a href="/photo-booths/">Photo Booths</a> / {booth.name}</div>
+        <span class="eyebrow">{booth.addOn ? 'Photo booth upgrade' : 'Photo booth rental · Miami'}</span>
+        <h1 class="display" style="font-size:clamp(2.5rem,5.6vw,4.8rem);">{booth.name}: <span class="slab hl">{booth.tagline}</span></h1>
+        <p class="lead">{booth.intro}</p>
+        <div class="btn-row">
+          <a href={`/get-a-quote/?booth=${booth.slug}`} class="btn">Get a Quote →</a>
+          <a href="/pricing/" class="btn ghost">See Pricing</a>
+        </div>
+        <div class="hero-meta">
+          <span>{booth.startingAt ? <>Starting at <b>{priceLabel(booth)}</b></> : <b>Custom quote</b>}</span>
+          <span>{booth.priceNote}</span>
+        </div>
+      </div>
+      <figure class="print flash" style="transform:rotate(2deg);">
+        {booth.image
+          ? <Pic src={booth.image} alt={booth.imageAlt} priority />
+          : <div style="aspect-ratio:4/5;"><BoothVisual booth={booth} /></div>}
+        <figcaption>{booth.name} ✦ Ayer</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="pad bg-ink">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">What you get</span>
+        <h2 class="h-xl">Inside the {booth.name}.</h2>
+      </div>
+      <div class="grid-3">
+        {booth.features.map(([t, d], i) => (
+          <div class={`tile reveal ${['', 'd1', 'd2'][i % 3]}`}>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {booth.gallery.length > 0 && (
+    <section class="pad bg-white">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">The look</span>
+          <h2 class="h-xl">Real {booth.name} moments.</h2>
+        </div>
+        <div class="mosaic reveal">
+          {booth.gallery.map((p) => (
+            <figure>
+              <button type="button" data-lightbox={booth.slug} data-full={p.src} aria-label={`View photo: ${p.alt}`}>
+                <Pic src={p.src} alt={p.alt} />
+              </button>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pad bg-paper">
+    <div class="wrap split" style="align-items:start;">
+      <div class="reveal">
+        <span class="eyebrow">{booth.addOn ? 'Runs alongside your booth' : 'Also included'}</span>
+        <h2 class="h-lg" style="margin:14px 0 18px;">{booth.addOn ? 'Pairs with every Ayer booth.' : 'The Ayer standard, on every booth.'}</h2>
+        <ul style="display:grid; gap:10px;">
+          {included.map(([t]) => <li style="display:flex; gap:10px; align-items:center; font-weight:600; color:var(--ink);"><span class="tick-n" style="width:26px; height:26px; font-size:0.7rem;">✓</span>{t}</li>)}
+        </ul>
+      </div>
+      <div class="reveal d1">
+        <span class="eyebrow">Perfect for</span>
+        <div class="chips" style="margin:16px 0 34px;">
+          {booth.idealFor.map((x) => <span class="chip">{x}</span>)}
+        </div>
+        <Faq items={booth.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="pad-sm bg-paper-2">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Keep exploring</span><h2 class="h-lg">More from the lineup</h2></div>
+      <div class="grid-3">
+        {others.map((b, i) => (
+          <a href={`/photo-booths/${b.slug}/`} class={`card reveal ${['', 'd1', 'd2'][i]}`}>
+            <div class="card-media flash"><BoothVisual booth={b} /></div>
+            <div class="card-body">
+              <h3>{b.name}</h3>
+              <p>{b.short}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA title={`Book the ${booth.name}.`} />
+</Base>

@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Ready to pose?',
+  text = "Tell us your date and we'll send a quote right away. Prefer to talk? Call or text us.",
+} = Astro.props;
+---
+<section class="cta-band pad-sm bg-paper">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <span class="eyebrow">Get a quote</span>
+        <h2 style="margin-top:12px;">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/get-a-quote/" class="btn dark">Get My Quote →</a>
+        <a href={site.smsHref} class="btn ghost">Text Us</a>
+        <p class="cta-contact">or call <a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import BoothVisual from '../../components/BoothVisual.astro';
+import CTA from '../../components/CTA.astro';
+import { booths, priceLabel } from '../../data/booths';
+---
+<Base
+  title="Photo Booth Rentals in Miami: Open-Air, Glam, 360 & Mirror | Ayer Photo Booth"
+  description="Compare Ayer's photo booths for Miami events: the open-air booth, glam booth, 360 video booth, mirror booth, roaming booth and live keychain station."
+>
+  <header class="page-hero bg-paper">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Photo Booths</div>
+      <span class="eyebrow">The lineup</span>
+      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Six ways to <span class="slab hl">strike a pose.</span></h1>
+      <p class="lead">From our signature open-air booth to slow-motion 360 video, every booth comes with a friendly attendant, custom designs, instant sharing and a private gallery after your event.</p>
+    </div>
+  </header>
+
+  <section class="pad-sm bg-paper" style="padding-top:0;">
+    <div class="wrap" style="display:grid; gap:30px;">
+      {booths.map((b, i) => (
+        <article class="card reveal" style="flex-direction:row; flex-wrap:wrap;">
+          <a href={`/photo-booths/${b.slug}/`} class="card-media flash" style="flex:1 1 340px; aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:2px solid var(--ink);">
+            {b.addOn && <span class="badge">Add-on</span>}
+            <BoothVisual booth={b} />
+          </a>
+          <div class="card-body" style="flex:1.3 1 380px; padding:clamp(24px,3.4vw,40px);">
+            <span class="eyebrow">{String(i + 1).padStart(2, '0')} · {b.addOn ? 'Upgrade' : 'Booth'}</span>
+            <h2 class="h-lg">{b.name}</h2>
+            <p style="font-size:1.05rem; color:var(--body);">{b.short}</p>
+            <div class="chips" style="margin-top:6px;">
+              {b.idealFor.slice(0, 4).map((x) => <span class="chip">{x}</span>)}
+            </div>
+            <div class="card-foot" style="margin-top:auto;">
+              <span class="price-tag">{b.startingAt ? <>Starting at <b>{priceLabel(b)}</b></> : <b>Custom quote</b>}</span>
+              <a href={`/photo-booths/${b.slug}/`} class="btn btn-sm">Explore {b.name} →</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CTA title="Not sure which booth?" text="Tell us about your event and we'll recommend the right booth (or combo) for your crowd, space and budget." />
+</Base>

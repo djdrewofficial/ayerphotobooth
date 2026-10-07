@@ -1,0 +1,10 @@
+---
+// A booth's photo, or a branded placeholder graphic until real photos exist.
+import Pic from './Pic.astro';
+import type { Booth } from '../data/booths';
+interface Props { booth: Booth; priority?: boolean }
+const { booth, priority = false } = Astro.props;
+---
+{booth.image
+  ? <Pic src={booth.image} alt={booth.imageAlt} priority={priority} />
+  : <div class="booth-art" role="img" aria-label={`${booth.name} illustration`}><span>{booth.label}</span></div>}

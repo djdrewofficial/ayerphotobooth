@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { booths } from '../data/booths';
+import { site } from '../data/site';
+import { EVENT_TYPES, HOURS, SMS_CONSENT } from '../lib/quote-options.js';
+
+// Cloudflare Turnstile anti-spam. Set PUBLIC_TURNSTILE_SITE_KEY (build var)
+// and TURNSTILE_SECRET_KEY (secret) in Cloudflare Pages to switch it on.
+// Until then the form is protected by the honeypot only.
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+<Base
+  title="Get a Photo Booth Quote | Ayer Photo Booth Miami"
+  description="Request a photo booth rental quote from Ayer Photo Booth in Miami. Tell us your date, venue and booth and we'll get right back to you, or call/text 305-697-8891."
+>
+  {TURNSTILE_SITE_KEY && <script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <header class="page-hero bg-paper" style="padding-bottom:40px;">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Get a Quote</div>
+      <span class="eyebrow">Get a quote</span>
+      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Let's book <span class="slab hl">your booth.</span></h1>
+      <p class="lead">Fill this out and we'll get back to you right away. Don't like forms? Call or text <a class="textlink" href={site.phoneHref}>{site.phone}</a> or email <a class="textlink" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </header>
+
+  <section class="pad-sm bg-paper" style="padding-top:0;">
+    <div class="wrap" style="display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start;" id="quote-wrap">
+      <form id="quote-form" class="form-card" method="post" action="/api/quote" novalidate>
+        <div class="form-alert" id="form-alert" role="alert" hidden></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="f-date">Event date</label>
+            <input id="f-date" name="eventDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="f-type">Event type</label>
+            <select id="f-type" name="eventType" required>
+              <option value="">Choose one…</option>
+              {EVENT_TYPES.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-hours">Booth hours</label>
+            <select id="f-hours" name="hours">
+              <option value="">Not sure yet</option>
+              {HOURS.map((h) => <option value={h}>{h}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-venue">Venue or city</label>
+            <input id="f-venue" name="venue" type="text" maxlength="200" placeholder="e.g. Coral Gables" required />
+          </div>
+          <div class="field">
+            <label for="f-guests">Guest count <span class="opt">(approx.)</span></label>
+            <input id="f-guests" name="guests" type="number" min="1" max="5000" inputmode="numeric" />
+          </div>
+          <fieldset class="field full" style="border:0;">
+            <legend style="margin-bottom:8px;">Booths you're interested in <span class="opt" style="font-family:var(--sans); font-weight:400; color:var(--muted);">(pick any)</span></legend>
+            <div class="check-grid">
+              {booths.map((b) => (
+                <label class="check"><input type="checkbox" name="booths" value={b.name} data-slug={b.slug} /> {b.name}</label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="field full">
+            <label for="f-msg">Anything else? <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message" maxlength="2000" placeholder="Theme, colors, timeline, questions…"></textarea>
+          </div>
+          <label class="consent full" style="grid-column:1/-1;">
+            <input type="checkbox" name="smsConsent" value="yes" />
+            <span>{SMS_CONSENT}</span>
+          </label>
+          <div class="hp" aria-hidden="true">
+            <label for="f-company">Leave this empty</label>
+            <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          {TURNSTILE_SITE_KEY && <div class="field full"><div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div></div>}
+          <div class="form-foot full" style="grid-column:1/-1;">
+            <p>By submitting you agree to our <a class="textlink" href="/privacy-policy/">privacy policy</a>.</p>
+            <button type="submit" class="btn dark">Send My Request →</button>
+          </div>
+        </div>
+      </form>
+
+      <aside style="display:grid; gap:24px;">
+        <figure class="print" style="transform:rotate(2deg);">
+          <Pic src="/images/booth/moment-03.jpg" alt="Guests laughing at their fresh photo booth print" />
+          <figcaption>See you there ✦</figcaption>
+        </figure>
+        <div class="tile">
+          <h3>What happens next</h3>
+          <ol style="padding-left:1.2em; color:var(--muted); display:grid; gap:6px; margin-top:6px;">
+            <li>We check your date and send your quote.</li>
+            <li>Pick your booth, hours and add-ons.</li>
+            <li>We send your agreement to lock in the date.</li>
+            <li>We design your prints. You enjoy the party.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    @media (max-width: 960px) { #quote-wrap { grid-template-columns: 1fr !important; } }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('quote-form');
+      var alertBox = document.getElementById('form-alert');
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      var messages = {
+        invalid: 'Please check the highlighted fields and try again.',
+        antispam: 'Please complete the anti-spam check, then press Send again.',
+        unavailable: 'Online requests are temporarily unavailable. Please call or text us at 305-697-8891.',
+        failed: "We couldn't send your request just now. Your answers are still here, please try again or call/text 305-697-8891.",
+        network: 'Connection problem. Your answers are still here, please try again.'
+      };
+      function showError(code, fields) {
+        alertBox.textContent = messages[code] || messages.failed;
+        alertBox.hidden = false;
+        (fields || []).forEach(function (n) {
+          var el = form.elements[n];
+          if (el && el.setAttribute) el.setAttribute('aria-invalid', 'true');
+        });
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      function reset() { btn.disabled = false; btn.textContent = label; }
+
+      // Pre-check the booth passed as ?booth=<slug>; show ?error=<code> from no-JS fallback.
+      var qs = new URLSearchParams(location.search);
+      var pre = qs.get('booth');
+      if (pre) form.querySelectorAll('input[name=booths]').forEach(function (c) { if (c.dataset.slug === pre) c.checked = true; });
+      if (qs.get('error')) showError(qs.get('error'));
+
+      // Event dates can't be in the past.
+      var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      form.elements.eventDate.min = d.toISOString().slice(0, 10);
+
+      window.addEventListener('pageshow', reset);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        alertBox.hidden = true;
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'failed' }; }); })
+          .then(function (res) {
+            if (res.ok) {
+              if (window.track) window.track('generate_lead', { form: 'quote' });
+              location.href = '/thank-you/';
+              return;
+            }
+            reset();
+            if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
+            showError(res.error, res.fields);
+          })
+          .catch(function () { reset(); showError('network'); });
+      });
+    })();
+  </script>
+</Base>
