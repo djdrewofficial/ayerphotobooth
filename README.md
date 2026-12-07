@@ -26,8 +26,11 @@ npm test         # quote-form function tests
 
 ### Prices
 
-Each booth in `src/data/booths.ts` has `startingAt`. Set a number to show
-"Starting at $___", or `null` to show "Custom quote".
+Each booth in `src/data/booths.ts` has `startingAt` (the public 2-hour
+"Starting at $___" / "from $___" figure) and optional `packages` for the
+2 / 3 / 4 hour rates on the pricing page. Set `startingAt` to `null` to show
+"Custom quote". Site-wide `EXTRA_HOUR_FROM` and `DEPOSIT_PERCENT` live in the
+same file.
 
 ### Photos
 

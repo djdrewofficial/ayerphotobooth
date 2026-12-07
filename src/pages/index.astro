@@ -4,12 +4,13 @@ import Pic from '../components/Pic.astro';
 import BoothVisual from '../components/BoothVisual.astro';
 import CTA from '../components/CTA.astro';
 import Faq from '../components/Faq.astro';
-import { booths, included, priceLabel } from '../data/booths';
+import { booths, included, priceLabel, lowestStartingAt, money } from '../data/booths';
 import { events } from '../data/events';
 import { faqs } from '../data/faqs';
 import { site, eventTypes } from '../data/site';
 
-const from = booths.find((b) => b.slug === 'open-air-photo-booth');
+const fromPrice = lowestStartingAt();
+
 
 const steps = [
   ['Grab a prop', 'Hats, glasses, signs: the props table is half the fun.'],
@@ -31,7 +32,7 @@ const moments = [
 ---
 <Base
   title="Miami Photo Booth Rental | Weddings, Quinces & Corporate | Ayer Photo Booth"
-  description="Ayer Photo Booth rents open-air, glam, 360, mirror and roaming photo booths in Miami, Fort Lauderdale and Palm Beach: unlimited prints, custom designs, instant sharing and a friendly attendant."
+  description={`Ayer Photo Booth rents open-air, glam, 360, mirror and roaming photo booths in Miami from ${fromPrice != null ? money(fromPrice) : 'a custom quote'}: unlimited prints, custom designs, instant sharing and a friendly attendant.`}
 >
   <!-- HERO -->
   <header class="hero bg-paper">
@@ -60,8 +61,8 @@ const moments = [
           <Pic src="/images/gallery/glam-photo-booth-bw-05.jpg" alt="Black-and-white glam portrait" />
           <div class="strip-foot"><b>Ayer</b> · photo booth</div>
         </div>
-        {from?.startingAt && (
-          <div class="sticker"><div><small>Booths from</small><b>{priceLabel(from)}</b></div></div>
+        {fromPrice != null && (
+          <div class="sticker"><div><small>Booths from</small><b>{money(fromPrice)}</b></div></div>
         )}
       </div>
     </div>

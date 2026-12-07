@@ -2,40 +2,103 @@
 import Base from '../layouts/Base.astro';
 import BoothVisual from '../components/BoothVisual.astro';
 import CTA from '../components/CTA.astro';
-import { booths, included, addOns, priceLabel } from '../data/booths';
+import {
+  booths,
+  included,
+  addOns,
+  priceLabel,
+  money,
+  EXTRA_HOUR_FROM,
+  DEPOSIT_PERCENT,
+} from '../data/booths';
+import { site } from '../data/site';
+
+const packaged = booths.filter((b) => b.packages?.length);
+const otherBooths = booths.filter((b) => !b.packages?.length);
+
+const origin = Astro.site ? Astro.site.origin : site.url;
+const offerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Ayer Photo Booth public retail packages',
+  url: `${origin}/pricing/`,
+  itemListElement: packaged.map((b, i) => ({
+    '@type': 'Offer',
+    position: i + 1,
+    name: `${b.name} (starting at 2 hours)`,
+    url: `${origin}/photo-booths/${b.slug}/`,
+    price: b.startingAt,
+    priceCurrency: 'USD',
+    description: `${b.name} public retail packages: ${b.packages!
+      .map((p) => `${p.hours} hours from ${money(p.price)}`)
+      .join('; ')}. Extra hours from ${money(EXTRA_HOUR_FROM)}. ${DEPOSIT_PERCENT}% deposit to book.`,
+    availability: 'https://schema.org/InStock',
+  })),
+};
 ---
 <Base
   title="Photo Booth Rental Prices Miami | Packages & What's Included | Ayer Photo Booth"
-  description="Ayer Photo Booth pricing for Miami events: starting prices for every booth, everything included (delivery, attendant, custom prints, unlimited sessions, online gallery) and add-ons."
+  description={`Ayer Photo Booth Miami pricing: 360 from $570, open-air from $625, mirror from $750, glam from $980 (2-hour packages). Extra hours from $${EXTRA_HOUR_FROM}. ${DEPOSIT_PERCENT}% deposit to book.`}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(offerSchema)} />
+
   <header class="page-hero bg-paper">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> / Pricing</div>
       <span class="eyebrow">Pricing &amp; packages</span>
       <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Simple pricing. <span class="slab hl">Everything included.</span></h1>
-      <p class="lead">Every package includes delivery, setup, a professional attendant, custom designs, unlimited sessions and a private online gallery. Final pricing depends on your date, hours and location. Request a quote and we'll send exact numbers.</p>
+      <p class="lead">Every package includes delivery, setup, a professional attendant, custom designs, unlimited sessions and a private online gallery. The numbers below are public starting rates for 2, 3 and 4 hours. Final pricing depends on your date, hours and location.</p>
     </div>
   </header>
 
   <section class="pad-sm bg-paper" style="padding-top:0;">
     <div class="wrap">
       <div class="price-list">
-        {booths.map((b, i) => (
+        {packaged.map((b, i) => (
           <a href={`/photo-booths/${b.slug}/`} class={`price-row reveal ${i % 2 ? 'd1' : ''}`}>
+            <div class="thumb"><BoothVisual booth={b} /></div>
+            <div>
+              <h3>{b.name}</h3>
+              <p>{b.short}</p>
+              {b.packages && (
+                <ul class="pkg-tiers" aria-label={`${b.name} package rates`}>
+                  {b.packages.map((p) => (
+                    <li>
+                      <span>{p.hours} hours</span>
+                      <strong>from {money(p.price)}</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="price-amt">
+              <small>Starting at</small>
+              <b>{priceLabel(b)}</b>
+              <em>{b.priceNote}</em>
+            </div>
+          </a>
+        ))}
+        {otherBooths.map((b, i) => (
+          <a href={`/photo-booths/${b.slug}/`} class={`price-row reveal ${(packaged.length + i) % 2 ? 'd1' : ''}`}>
             <div class="thumb"><BoothVisual booth={b} /></div>
             <div>
               <h3>{b.name}{b.addOn && <span class="chip" style="margin-left:10px; padding:2px 10px; font-size:0.72rem; vertical-align:middle;">Add-on</span>}</h3>
               <p>{b.short}</p>
             </div>
             <div class="price-amt">
-              <small>{b.startingAt ? 'Starting at' : 'Pricing'}</small>
+              <small>Pricing</small>
               <b>{priceLabel(b)}</b>
               <em>{b.priceNote}</em>
             </div>
           </a>
         ))}
       </div>
-      <p class="muted" style="margin-top:18px; font-size:0.92rem;">Prices are starting points for a standard package within our Miami-Dade, Broward and Palm Beach service area. Additional hours, travel and add-ons are quoted separately.</p>
+
+      <div class="price-notes reveal">
+        <p><strong>Extra hour:</strong> from {money(EXTRA_HOUR_FROM)}.</p>
+        <p><strong>To book:</strong> a {DEPOSIT_PERCENT}% deposit locks in your date.</p>
+        <p class="muted">Prices are starting points for a standard package within our Miami-Dade, Broward and Palm Beach service area. Travel and add-ons are quoted separately.</p>
+      </div>
     </div>
   </section>
 
@@ -78,7 +141,7 @@ import { booths, included, addOns, priceLabel } from '../data/booths';
     <div class="wrap narrow" style="text-align:center;">
       <span class="eyebrow">Reserving your date</span>
       <h2 class="h-lg" style="margin:14px 0 16px;">Lock in your date.</h2>
-      <p class="lead" style="margin-inline:auto;">Once you pick your booth, we send over your agreement to reserve the date. Popular Saturdays go fast. Cancellations must be made in writing at least 7 days before the event. See our <a class="textlink" href="/refund-policy/">refund &amp; cancellation policy</a>.</p>
+      <p class="lead" style="margin-inline:auto;">Once you pick your booth, we send over your agreement. A {DEPOSIT_PERCENT}% deposit reserves the date. Popular Saturdays go fast. Cancellations must be made in writing at least 7 days before the event. See our <a class="textlink" href="/refund-policy/">refund &amp; cancellation policy</a>.</p>
     </div>
   </section>
 

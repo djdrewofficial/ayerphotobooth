@@ -9,6 +9,10 @@ export const faqs = [
     a: 'Pretty much any event: weddings, quinceañeras, corporate events, bar and bat mitzvahs, charity galas, birthdays, graduations, sweet 16s and everything in between.',
   },
   {
+    q: 'How much does a photo booth cost?',
+    a: 'Public retail packages start at $570 for the 360 booth, $625 for the Open-Air Booth, $750 for the Mirror Booth and $980 for the Glam Booth (2-hour packages). Extra hours start at $175. Final pricing depends on your date, hours and location. See our pricing page for the full starting rates.',
+  },
+  {
     q: 'How does the photo booth work?',
     a: 'Simple: grab a prop, tap start on the screen, strike a pose and share. Photos can be sent by text, email or QR code, and your print is ready about ten seconds after the last shot.',
   },
@@ -42,7 +46,7 @@ export const faqs = [
   },
   {
     q: 'How do we reserve our date?',
-    a: "Request a quote, pick your booth, and we'll send your agreement to lock in the date. Popular Saturdays book up fast.",
+    a: 'Request a quote, pick your booth, and we will send your agreement. A 30% deposit locks in your date. Popular Saturdays book up fast.',
   },
   {
     q: 'What is your cancellation policy?',
