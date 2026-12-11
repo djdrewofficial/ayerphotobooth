@@ -37,16 +37,14 @@ const moments = [
   <header class="hero bg-paper">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Miami photo booth rental</span>
+        <span class="eyebrow mark">Miami photo booth rental</span>
         <h1 class="display">A photo booth <span class="slab hl">without</span> the booth.</h1>
         <p class="lead">Open-air, glam, 360 and more. We bring the camera, the lights, the props and a friendly attendant. Your guests bring the poses and leave with prints they actually keep.</p>
         <div class="btn-row">
           <a href="/get-a-quote/" class="btn">Get a Quote →</a>
-          <a href="/photo-booths/" class="btn ghost">See the Booths</a>
         </div>
         <div class="hero-meta">
           <a href={site.theKnot.url} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <b>{site.theKnot.rating}</b> on The Knot</a>
-          <span>Miami-Dade · Broward · Palm Beach</span>
         </div>
       </div>
       <div class="hero-stack" aria-hidden="false">
@@ -88,7 +86,7 @@ const moments = [
         <p class="lead">Ayer started with one idea: a sleek, open-air booth with no curtains and no cramped box, just room for everyone and a camera that makes them look great. Today we're part of the <a class="textlink" href={site.parentUrl} target="_blank" rel="noopener">Xpress Entertainment</a> family, with a full lineup of booths and the same friendly, professional crew.</p>
         <p class="lead" style="margin-top:14px;">The cake gets eaten and the flowers fade. The photo strip ends up on the fridge.</p>
         <div class="btn-row" style="margin-top:28px;">
-          <a href="/pricing/" class="btn dark">See What's Included</a>
+          <a href="/pricing/" class="btn dark">See Pricing</a>
         </div>
       </div>
     </div>
@@ -98,7 +96,7 @@ const moments = [
   <section class="pad bg-paper">
     <div class="wrap">
       <div class="sec-head center reveal">
-        <span class="eyebrow">The lineup</span>
+        <span class="eyebrow mark">The lineup</span>
         <h2 class="h-xl">Pick your booth.</h2>
         <p class="lead">Every booth comes with an attendant, custom designs, instant sharing and a private gallery after the party.</p>
       </div>
@@ -127,7 +125,7 @@ const moments = [
   <section class="pad bg-ink">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">How it works</span>
+        <span class="eyebrow mark">How it works</span>
         <h2 class="h-xl">Ready to pose? It takes about ten seconds.</h2>
       </div>
       <div class="steps">
@@ -197,7 +195,6 @@ const moments = [
           </figure>
         ))}
       </div>
-      <div style="text-align:center; margin-top:36px;"><a href="/gallery/" class="btn ghost">See the Full Gallery</a></div>
     </div>
   </section>
 
@@ -212,7 +209,6 @@ const moments = [
           <span><span class="stars" aria-hidden="true">★★★★★</span><br />{site.theKnot.reviews} reviews on The Knot</span>
         </a>
         <p class="lead" style="margin-top:26px;">Still wondering about something? Call or text <a class="textlink" href={site.phoneHref}>{site.phone}</a> and a real person will answer.</p>
-        <div class="btn-row" style="margin-top:22px;"><a href="/faq/" class="btn ghost">All FAQs</a></div>
       </div>
       <div class="reveal d1"><Faq items={faqs.slice(0, 6)} schema={false} /></div>
     </div>

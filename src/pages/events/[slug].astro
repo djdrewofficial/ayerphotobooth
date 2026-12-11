@@ -17,7 +17,7 @@ const recommended = event.recommended.map(getBooth).filter((b) => !!b);
     <div class="wrap hero-grid">
       <div>
         <div class="crumbs" style="font-family:var(--mono); font-size:0.8rem; color:var(--muted); margin-bottom:16px;"><a href="/">Home</a> / Events / {event.name}</div>
-        <span class="eyebrow">{event.eyebrow}</span>
+        <span class="eyebrow mark">{event.eyebrow}</span>
         <h1 class="display" style="font-size:clamp(2.5rem,5.6vw,4.8rem);">{event.headline}</h1>
         <p class="lead">{event.intro}</p>
         <div class="btn-row">
