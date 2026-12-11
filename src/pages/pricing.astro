@@ -2,40 +2,71 @@
 import Base from '../layouts/Base.astro';
 import BoothVisual from '../components/BoothVisual.astro';
 import CTA from '../components/CTA.astro';
-import { booths, included, addOns, priceLabel } from '../data/booths';
+import { booths, included, addOns, priceLabel, money } from '../data/booths';
 ---
 <Base
   title="Photo Booth Rental Prices Miami | Packages & What's Included | Ayer Photo Booth"
-  description="Ayer Photo Booth pricing for Miami events: starting prices for every booth, everything included (delivery, attendant, custom prints, unlimited sessions, online gallery) and add-ons."
+  description="Ayer Photo Booth pricing for Miami events: Open-Air, Glam, 360, Roaming, Keychain Station and AI booth rates, with a 3-hour minimum and 30% deposit to hold your date."
 >
   <header class="page-hero bg-paper">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> / Pricing</div>
-      <span class="eyebrow">Pricing &amp; packages</span>
-      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Simple pricing. <span class="slab hl">Everything included.</span></h1>
-      <p class="lead">Every package includes delivery, setup, a professional attendant, custom designs, unlimited sessions and a private online gallery. Final pricing depends on your date, hours and location. Request a quote and we'll send exact numbers.</p>
+      <span class="eyebrow">Pricing</span>
+      <h1 class="display" style="font-size:clamp(2.6rem,6vw,5rem);">Booth <span class="slab hl">pricing.</span></h1>
+      <p class="lead">Starting-at rates for every booth. Packages include delivery, setup, a professional attendant, custom designs, unlimited sessions and a private online gallery. Request a quote for your exact date and venue.</p>
     </div>
   </header>
 
   <section class="pad-sm bg-paper" style="padding-top:0;">
     <div class="wrap">
-      <div class="price-list">
+      <div class="price-cards">
         {booths.map((b, i) => (
-          <a href={`/photo-booths/${b.slug}/`} class={`price-row reveal ${i % 2 ? 'd1' : ''}`}>
-            <div class="thumb"><BoothVisual booth={b} /></div>
-            <div>
-              <h3>{b.name}{b.addOn && <span class="chip" style="margin-left:10px; padding:2px 10px; font-size:0.72rem; vertical-align:middle;">Add-on</span>}</h3>
-              <p>{b.short}</p>
+          <article class={`price-card reveal ${['', 'd1', 'd2'][i % 3]}`}>
+            <div class="price-card-top">
+              <div class="thumb"><BoothVisual booth={b} /></div>
+              <div>
+                <h2>
+                  <a href={`/photo-booths/${b.slug}/`}>{b.name}</a>
+                  {b.addOn && <span class="chip" style="margin-left:10px; padding:2px 10px; font-size:0.72rem; vertical-align:middle;">Add-on</span>}
+                </h2>
+                <p>{b.short}</p>
+              </div>
             </div>
-            <div class="price-amt">
-              <small>{b.startingAt ? 'Starting at' : 'Pricing'}</small>
-              <b>{priceLabel(b)}</b>
-              <em>{b.priceNote}</em>
-            </div>
-          </a>
+            {b.rates ? (
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th scope="col">3 hours</th>
+                    <th scope="col">4 hours</th>
+                    <th scope="col">Extra hour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="from">Starting at</span> <b>{money(b.rates.hours3)}</b></td>
+                    <td><span class="from">Starting at</span> <b>{money(b.rates.hours4)}</b></td>
+                    <td><span class="from">Starting at</span> <b>{money(b.rates.extraHour)}</b></td>
+                  </tr>
+                </tbody>
+              </table>
+            ) : (
+              <div class="price-amt starting-only">
+                <small>Starting at</small>
+                <b>{priceLabel(b)}</b>
+                <em>{b.priceNote}</em>
+              </div>
+            )}
+          </article>
         ))}
       </div>
-      <p class="muted" style="margin-top:18px; font-size:0.92rem;">Prices are starting points for a standard package within our Miami-Dade, Broward and Palm Beach service area. Additional hours, travel and add-ons are quoted separately.</p>
+
+      <div class="price-terms reveal">
+        <p><strong>3-hour minimum.</strong> A <strong>30% deposit</strong> holds your date.</p>
+        <p class="muted">Rates are starting points for events in Miami-Dade, Broward and Palm Beach. Travel outside that area and add-ons are quoted with your booking.</p>
+        <div class="btn-row" style="margin-top:18px;">
+          <a href="/get-a-quote/" class="btn dark">Get a Quote →</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -61,7 +92,7 @@ import { booths, included, addOns, priceLabel } from '../data/booths';
       <div class="sec-head reveal">
         <span class="eyebrow">Make it extra</span>
         <h2 class="h-xl">Add-ons.</h2>
-        <p class="lead">Level up any booth. Ask for pricing on any of these when you request your quote.</p>
+        <p class="lead">Ask for pricing on any of these when you request your quote.</p>
       </div>
       <div class="grid-3">
         {addOns.map(([t, d], i) => (
@@ -74,13 +105,5 @@ import { booths, included, addOns, priceLabel } from '../data/booths';
     </div>
   </section>
 
-  <section class="pad-sm bg-paper-2">
-    <div class="wrap narrow" style="text-align:center;">
-      <span class="eyebrow">Reserving your date</span>
-      <h2 class="h-lg" style="margin:14px 0 16px;">Lock in your date.</h2>
-      <p class="lead" style="margin-inline:auto;">Once you pick your booth, we send over your agreement to reserve the date. Popular Saturdays go fast. Cancellations must be made in writing at least 7 days before the event. See our <a class="textlink" href="/refund-policy/">refund &amp; cancellation policy</a>.</p>
-    </div>
-  </section>
-
-  <CTA title="Get your exact price." text="Send us your date, venue and hours. We'll reply with a quote right away." />
+  <CTA title="Ready for your quote?" text="Send us your date, venue and hours. We'll reply with exact numbers." />
 </Base>

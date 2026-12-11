@@ -11,6 +11,12 @@ export function getStaticPaths() {
 }
 const { booth } = Astro.props as { booth: Booth };
 const others = booths.filter((b) => b.slug !== booth.slug).slice(0, 3);
+const includedForBooth =
+  booth.slug === 'ai-booth'
+    ? included.map(([t, d]) =>
+        t === 'Custom print & overlay design' ? (['Custom overlay design', d] as [string, string]) : ([t, d] as [string, string]),
+      )
+    : included;
 ---
 <Base title={booth.seoTitle} description={booth.seoDescription} image={booth.image ?? undefined}>
   <header class="hero bg-paper">
@@ -81,7 +87,7 @@ const others = booths.filter((b) => b.slug !== booth.slug).slice(0, 3);
         <span class="eyebrow">{booth.addOn ? 'Runs alongside your booth' : 'Also included'}</span>
         <h2 class="h-lg" style="margin:14px 0 18px;">{booth.addOn ? 'Pairs with every Ayer booth.' : 'The Ayer standard, on every booth.'}</h2>
         <ul style="display:grid; gap:10px;">
-          {included.map(([t]) => <li style="display:flex; gap:10px; align-items:center; font-weight:600; color:var(--ink);"><span class="tick-n" style="width:26px; height:26px; font-size:0.7rem;">✓</span>{t}</li>)}
+          {includedForBooth.map(([t]) => <li style="display:flex; gap:10px; align-items:center; font-weight:600; color:var(--ink);"><span class="tick-n" style="width:26px; height:26px; font-size:0.7rem;">✓</span>{t}</li>)}
         </ul>
       </div>
       <div class="reveal d1">

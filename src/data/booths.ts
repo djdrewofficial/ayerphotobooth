@@ -1,9 +1,15 @@
 // The booth lineup. Every booth page, the lineup grid, the pricing table and
 // the quote form's booth picker are built from this list.
 //
-// PRICING: `startingAt` is the "Starting at $___" figure shown on the site.
-// Set it to a number to show a price, or leave it null to show "Custom quote"
-// instead. `priceNote` is the small line printed under the price.
+// PRICING: `startingAt` is the "from / Starting at $___" figure on cards and nav
+// (the 3-hour rate when hour tiers exist). Optional `rates` powers the pricing
+// page columns for 3 hr, 4 hr and extra hour.
+
+export interface BoothRates {
+  hours3: number;
+  hours4: number;
+  extraHour: number;
+}
 
 export interface Booth {
   slug: string;
@@ -13,6 +19,7 @@ export interface Booth {
   intro: string;          // hero paragraph
   startingAt: number | null;
   priceNote: string;
+  rates?: BoothRates;     // detailed rates for the pricing page when available
   addOn?: boolean;        // true = an upgrade added to another booth
   image: string | null;   // /images/... (jpg; a .webp twin is used if present)
   imageAlt: string;
@@ -39,8 +46,9 @@ export const booths: Booth[] = [
     tagline: 'A photo booth without the booth.',
     intro:
       "The one that started it all. No curtains, no cramped box, just a sleek open-air camera, studio lighting and a backdrop styled to your event. Fit the whole crew in the frame, grab a prop, and walk away with a print ten seconds later.",
-    startingAt: 495,
-    priceNote: '2-hour package · unlimited prints',
+    startingAt: 800,
+    priceNote: '3-hour minimum · unlimited prints',
+    rates: { hours3: 800, hours4: 970, extraHour: 175 },
     image: '/images/booth/open-air-booth-couple.jpg',
     imageAlt: 'Couple kissing in front of the Ayer open-air photo booth with its white umbrella flash',
     label: 'Open-Air',
@@ -69,8 +77,9 @@ export const booths: Booth[] = [
     tagline: 'Strike a pose. In black and white.',
     intro:
       "The magazine-cover booth. Studio key lighting, a clean editorial backdrop and a soft beauty finish turn every guest into a black-and-white portrait they'll actually post.",
-    startingAt: null,
-    priceNote: 'Pairs perfectly with the Open-Air Booth',
+    startingAt: 1375,
+    priceNote: '3-hour minimum · black & white glam',
+    rates: { hours3: 1375, hours4: 1670, extraHour: 230 },
     image: '/images/gallery/glam-photo-booth-bw-07.jpg',
     imageAlt: 'Black-and-white glam booth portrait of a couple in sunglasses',
     label: 'Glam',
@@ -98,8 +107,9 @@ export const booths: Booth[] = [
     tagline: 'The whole party, in slow motion.',
     intro:
       'Guests step onto the platform, the camera arm sweeps around them, and seconds later they have a slow-motion, music-synced 360° video ready to post. It is the line everyone wants to be in.',
-    startingAt: null,
-    priceNote: 'Includes stanchions & studio lighting',
+    startingAt: 800,
+    priceNote: '3-hour minimum · includes stanchions & lighting',
+    rates: { hours3: 800, hours4: 970, extraHour: 175 },
     image: null,
     imageAlt: '',
     label: '360°',
@@ -121,41 +131,13 @@ export const booths: Booth[] = [
     seoDescription: 'Rent a 360 video booth in Miami: slow-motion, music-synced 360° videos with branded overlays, instant sharing, stanchions and an on-site attendant.',
   },
   {
-    slug: 'mirror-booth',
-    name: 'Mirror Booth',
-    short: 'A full-length interactive mirror that talks, animates and lets guests sign their photo.',
-    tagline: 'Mirror, mirror, on the dance floor.',
-    intro:
-      'A full-length, touch-screen mirror that greets guests, animates prompts, counts them down and lets them sign their photo before it prints. Part photo booth, part showpiece.',
-    startingAt: null,
-    priceNote: 'Full-length interactive mirror',
-    image: null,
-    imageAlt: '',
-    label: 'Mirror',
-    gallery: [],
-    features: [
-      ['Full-length photos', 'Head-to-toe shots that show off the outfits.'],
-      ['Interactive animations', 'Voice and on-screen prompts guide every pose.'],
-      ['Sign your photo', 'Guests draw or sign right on the mirror before printing.'],
-      ['Instant prints', 'Custom-designed prints in seconds.'],
-      ['Digital sharing', 'Text, email and QR sharing on the spot.'],
-      ['Attended', 'A friendly attendant runs everything.'],
-    ],
-    idealFor: ['Weddings', 'Galas', 'Quinceañeras', 'Corporate events'],
-    faqs: [
-      { q: 'Does the Mirror Booth print?', a: 'Yes, with custom print designs, plus digital sharing by text, email or QR code.' },
-    ],
-    seoTitle: 'Mirror Photo Booth Rental Miami | Ayer Photo Booth',
-    seoDescription: 'Rent an interactive mirror photo booth in Miami: full-length photos, animated prompts, sign-your-photo, instant prints and digital sharing.',
-  },
-  {
     slug: 'roaming-booth',
     name: 'Roaming Booth',
     short: 'A handheld booth that comes to your guests at cocktail hour, at the tables and on the dance floor.',
     tagline: 'The booth that comes to you.',
     intro:
       'Not every great photo happens in one corner. Our attendant brings a handheld booth to the tables, the bar and the dance floor, so nobody misses out and you get candid moments a stationary booth never sees.',
-    startingAt: null,
+    startingAt: 750,
     priceNote: 'Great for cocktail hours & large venues',
     image: null,
     imageAlt: '',
@@ -181,7 +163,7 @@ export const booths: Booth[] = [
     tagline: 'The favor that goes on their keys.',
     intro:
       'Guests take their photo, walk over to the Keychain Station, pick a strap color, and watch our attendant set their picture into a leather-style keychain with gold hardware. A favor that ends up on their keys, not in a drawer.',
-    startingAt: 795,
+    startingAt: 1500,
     priceNote: 'Upgrade added to any photo booth',
     addOn: true,
     image: '/images/booth/keychains.jpg',
@@ -203,12 +185,39 @@ export const booths: Booth[] = [
     seoTitle: 'Photo Keychain Station for Events Miami | Ayer Photo Booth',
     seoDescription: 'Add a live photo keychain station to your Miami photo booth: custom leather keychains with gold hardware, assembled on site. The favor guests keep.',
   },
+  {
+    slug: 'ai-booth',
+    name: 'AI Booth',
+    short: 'A photo booth that uses AI to turn guest photos into stylized images they can share right away.',
+    tagline: 'Your photo, with an AI twist.',
+    intro:
+      'The AI Booth is a photo booth experience that uses artificial intelligence to transform guest photos into stylized images. Guests pose, the AI processes the shot, and they leave with a digital photo ready to share.',
+    startingAt: 1500,
+    priceNote: 'Instant digital sharing',
+    image: null,
+    imageAlt: '',
+    label: 'AI',
+    gallery: [],
+    features: [
+      ['AI-styled photos', 'Guest photos are transformed with artificial intelligence into stylized images.'],
+      ['Instant digital sharing', 'Guests get their images on their phone to share during the event.'],
+      ['Attended', 'An attendant runs the booth and helps guests through the experience.'],
+    ],
+    idealFor: ['Corporate events', 'Brand activations', 'Birthdays', 'Private parties'],
+    faqs: [
+      { q: 'What is an AI photo booth?', a: 'It is a photo booth that uses artificial intelligence to create stylized versions of guest photos, which guests can share digitally.' },
+    ],
+    seoTitle: 'AI Photo Booth Rental Miami | Ayer Photo Booth',
+    seoDescription: 'Rent an AI photo booth in Miami: guest photos transformed with artificial intelligence into stylized images ready to share.',
+  },
 ];
 
 export const getBooth = (slug: string) => booths.find((b) => b.slug === slug);
 
 export const priceLabel = (b: Pick<Booth, 'startingAt'>) =>
   b.startingAt == null ? 'Custom quote' : `$${b.startingAt.toLocaleString('en-US')}`;
+
+export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 // Included with every booth (the old site's "What's included" list, updated).
 export const included: [string, string][] = [
