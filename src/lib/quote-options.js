@@ -15,7 +15,7 @@ export const EVENT_TYPES = [
   'Other',
 ];
 
-export const HOURS = ['2 hours', '3 hours', '4 hours', '5+ hours'];
+export const HOURS = ['3 hours', '4 hours', '5+ hours'];
 
 export const SMS_CONSENT =
   "I agree to receive text messages from Ayer Photo Booth (Xpress Entertainment) about my inquiry and booking. Message and data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Optional: you can still request a quote without checking this box.";

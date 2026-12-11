@@ -124,3 +124,10 @@ test('optional fields may be blank; today is accepted', () => {
   const { bad } = validate(form({ hours: '', guests: '', message: '', smsConsent: undefined, eventDate: today, booths: undefined }));
   assert.deepEqual(bad, []);
 });
+
+test('booth hours must be a listed option; 2 hours is rejected', () => {
+  assert.deepEqual(validate(form({ hours: '3 hours' })).bad, []);
+  assert.deepEqual(validate(form({ hours: '4 hours' })).bad, []);
+  assert.deepEqual(validate(form({ hours: '5+ hours' })).bad, []);
+  assert.deepEqual(validate(form({ hours: '2 hours' })).bad, ['hours']);
+});

@@ -1,4 +1,4 @@
-// POST /api/quote — Cloudflare Pages Function for the "Get a Quote" form.
+// POST /api/quote - Cloudflare Pages Function for the "Get a Quote" form.
 //
 // Validates the request, checks Cloudflare Turnstile (when configured), and
 // forwards the lead as JSON to a GoHighLevel inbound-webhook workflow.

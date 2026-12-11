@@ -29,3 +29,7 @@
 /quote                         /get-a-quote/             301
 /booths                        /photo-booths/            301
 /weddings                      /events/weddings/         301
+
+# Retired booth pages
+/photo-booths/mirror-booth/    /photo-booths/            301
+/photo-booths/mirror-booth     /photo-booths/            301

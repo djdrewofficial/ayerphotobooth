@@ -1,4 +1,4 @@
-/* AYER PHOTO BOOTH — interactions */
+/* AYER PHOTO BOOTH - interactions */
 (function () {
   "use strict";
 
