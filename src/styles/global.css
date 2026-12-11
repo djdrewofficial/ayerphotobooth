@@ -88,10 +88,14 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); line-height: 1.
   font-family: var(--mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--teal-ink);
 }
-.eyebrow::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(60, 200, 200, 0.25); }
+/* Dot only on opt-in labels (.eyebrow.mark) so it stays a sparse accent, not a template stamp */
+.eyebrow.mark::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal);
+}
 .bg-ink .eyebrow { color: var(--teal); }
 .bg-teal .eyebrow { color: var(--ink); }
-.bg-teal .eyebrow::before { background: var(--ink); box-shadow: none; }
+.bg-teal .eyebrow.mark::before { background: var(--ink); }
 .sec-head { margin-bottom: clamp(36px, 5vw, 60px); }
 .sec-head h2 { margin-top: 14px; }
 .sec-head .lead { margin-top: 16px; }
