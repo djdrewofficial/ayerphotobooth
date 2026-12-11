@@ -19,7 +19,7 @@ export interface Booth {
   intro: string;          // hero paragraph
   startingAt: number | null;
   priceNote: string;
-  rates?: BoothRates;     // detailed public retail rates when available
+  rates?: BoothRates;     // detailed rates for the pricing page when available
   addOn?: boolean;        // true = an upgrade added to another booth
   image: string | null;   // /images/... (jpg; a .webp twin is used if present)
   imageAlt: string;
@@ -193,7 +193,7 @@ export const booths: Booth[] = [
     intro:
       'The AI Booth is a photo booth experience that uses artificial intelligence to transform guest photos into stylized images. Guests pose, the AI processes the shot, and they leave with a digital photo ready to share.',
     startingAt: 1500,
-    priceNote: 'Starting at',
+    priceNote: 'Instant digital sharing',
     image: null,
     imageAlt: '',
     label: 'AI',
