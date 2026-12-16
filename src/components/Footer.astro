@@ -12,18 +12,18 @@ import { site } from '../data/site';
         <a class="foot-parent" href={site.parentUrl} target="_blank" rel="noopener">An <b>Xpress Entertainment</b> company ↗</a>
       </div>
       <div class="foot-col">
-        <h5>Photo Booths</h5>
+        <p class="foot-heading">Photo Booths</p>
         {booths.map((b) => <a href={`/photo-booths/${b.slug}/`}>{b.name}</a>)}
       </div>
       <div class="foot-col">
-        <h5>Events</h5>
+        <p class="foot-heading">Events</p>
         {events.map((e) => <a href={`/events/${e.slug}/`}>{e.name}</a>)}
         <a href="/pricing/">Pricing</a>
         <a href="/gallery/">Gallery</a>
         <a href="/faq/">FAQ</a>
       </div>
       <div class="foot-col">
-        <h5>Book your booth</h5>
+        <p class="foot-heading">Book your booth</p>
         <a href={site.phoneHref}>Call {site.phone}</a>
         <a href={site.smsHref}>Text {site.phone}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -41,8 +41,8 @@ import { site } from '../data/site';
     </div>
   </div>
 </footer>
-<div class="mbar" aria-label="Quick contact">
+<nav class="mbar" aria-label="Quick contact">
   <a href={site.phoneHref}>Call</a>
   <a href={site.smsHref}>Text</a>
   <a href="/get-a-quote/" class="go">Get a Quote</a>
-</div>
+</nav>
