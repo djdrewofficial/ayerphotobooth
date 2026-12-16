@@ -7,6 +7,23 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* ---- Marquee pause / play ---- */
+  document.querySelectorAll("[data-marquee]").forEach(function (root) {
+    var btn = root.querySelector("[data-marquee-toggle]");
+    if (!btn) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      root.classList.add("is-paused");
+      return;
+    }
+    btn.addEventListener("click", function () {
+      var paused = root.classList.toggle("is-paused");
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.setAttribute("aria-label", paused ? "Play scrolling text" : "Pause scrolling text");
+      btn.textContent = paused ? "Play" : "Pause";
+    });
+  });
+
   /* ---- Sticky nav shadow ---- */
   var nav = document.querySelector(".nav");
   function onScroll() { if (nav) nav.classList.toggle("scrolled", window.scrollY > 10); }

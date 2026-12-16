@@ -65,10 +65,17 @@ const moments = [
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
+  <div class="marquee" data-marquee>
+    <div class="marquee-track" aria-hidden="true">
       {[0, 1].map(() => eventTypes.map((t) => <span>{t}</span>))}
     </div>
+    <button
+      type="button"
+      class="marquee-toggle"
+      aria-pressed="false"
+      aria-label="Pause scrolling text"
+      data-marquee-toggle
+    >Pause</button>
   </div>
 
   <!-- INTRO -->

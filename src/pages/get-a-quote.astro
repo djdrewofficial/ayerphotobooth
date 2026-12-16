@@ -28,7 +28,7 @@ const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   <section class="pad-sm bg-paper" style="padding-top:0;">
     <div class="wrap" style="display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start;" id="quote-wrap">
       <form id="quote-form" class="form-card" method="post" action="/api/quote" novalidate>
-        <div class="form-alert" id="form-alert" role="alert" hidden></div>
+        <div class="form-alert" id="form-alert" role="alert" aria-live="polite" hidden></div>
         <div class="form-grid">
           <div class="field">
             <label for="f-name">Your name</label>
@@ -102,7 +102,7 @@ const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <figcaption>See you there ✦</figcaption>
         </figure>
         <div class="tile">
-          <h3>What happens next</h3>
+          <h2 class="h-md">What happens next</h2>
           <ol style="padding-left:1.2em; color:var(--muted); display:grid; gap:6px; margin-top:6px;">
             <li>We check your date and send your quote.</li>
             <li>Pick your booth, hours and add-ons.</li>
